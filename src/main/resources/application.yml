@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:stadium;DB_CLOSE_DELAY=-1
+  jpa:
+    open-in-view: false
+
+# Stadium configuration: discount price and reserved seat numbers per stand.
+# Number of Available Seats is the count of reserved seats listed for each stand.
+# Preferred seat counts are computed from the fan preference records in the database.
+stadium:
+  stands:
+    - position: East
+      discount-price: 10.00
+      reserved-seats: [E001, E002, E003]
+    - position: West
+      discount-price: 5.00
+      reserved-seats: [W501, W502, W503]
+    - position: South
+      discount-price: 2.00
+      reserved-seats: [S101, S102, S103, S104, S105]
+    - position: North
+      discount-price: 2.00
+      reserved-seats: [N601, N602, N603, N604, N605]

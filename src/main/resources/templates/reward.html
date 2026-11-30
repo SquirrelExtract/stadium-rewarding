@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reward Page</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Reward Page</h1>
+        <a class="btn btn-outline-secondary" th:href="@{/}">Back to Preference Page</a>
+    </div>
+
+    <input type="text" id="filter" class="form-control mb-3" placeholder="Filter results...">
+
+    <table class="table table-bordered table-striped bg-white" id="resultTable">
+        <thead class="table-dark">
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Preferred Stand</th>
+            <th>Seat</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${results}">
+            <td th:text="${r.firstName}">John</td>
+            <td th:text="${r.lastName}">Doe</td>
+            <td th:text="${r.email}">johndoe@dummy.edu</td>
+            <td th:text="${r.phone}">555-0000-0000</td>
+            <td th:text="${r.preferredStand}">EAST</td>
+            <td th:text="${r.seat}">E001</td>
+        </tr>
+        </tbody>
+    </table>
+    <p id="noResults" class="text-muted" style="display:none">No matching records.</p>
+</div>
+
+<script>
+    // Hide any row that does not contain the typed text in at least one column.
+    const filter = document.getElementById('filter');
+    const rows = document.querySelectorAll('#resultTable tbody tr');
+    const noResults = document.getElementById('noResults');
+
+    filter.addEventListener('input', () => {
+        const text = filter.value.trim().toLowerCase();
+        let visible = 0;
+        rows.forEach(row => {
+            const match = row.textContent.toLowerCase().includes(text);
+            row.style.display = match ? '' : 'none';
+            if (match) visible++;
+        });
+        noResults.style.display = visible === 0 ? '' : 'none';
+    });
+</script>
+</body>
+</html>

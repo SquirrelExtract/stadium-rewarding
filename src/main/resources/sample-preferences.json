@@ -1,0 +1,29 @@
+[
+  {"firstName":"Alice","lastName":"Adams","email":"alice@dummy.edu","phone":"555-0101-0001","firstOccupation":"STU","preferredStand":"EAST","reservationTime":"2024-04-11 08:00:12.234"},
+  {"firstName":"Brian","lastName":"Baker","email":"brian@dummy.edu","phone":"555-0101-0002","firstOccupation":"EDU","preferredStand":"EAST","reservationTime":"2024-04-11 08:00:10.100"},
+  {"firstName":"Cara","lastName":"Clark","email":"cara@dummy.edu","phone":"555-0101-0003","firstOccupation":"MLT","preferredStand":"EAST","reservationTime":"2024-04-11 08:05:44.500"},
+  {"firstName":"Dan","lastName":"Davis","email":"dan@dummy.edu","phone":"555-0101-0004","firstOccupation":"OTH","preferredStand":"EAST","reservationTime":"2024-04-11 07:59:59.001"},
+  {"firstName":"Erin","lastName":"Evans","email":"erin@dummy.edu","phone":"555-0101-0005","firstOccupation":"STU","preferredStand":"EAST","reservationTime":"2024-04-11 09:30:00.000"},
+
+  {"firstName":"Frank","lastName":"Fox","email":"frank@dummy.edu","phone":"555-0102-0001","firstOccupation":"STU","preferredStand":"WEST","reservationTime":"2024-04-11 08:10:00.000"},
+  {"firstName":"Gina","lastName":"Green","email":"gina@dummy.edu","phone":"555-0102-0002","firstOccupation":"EDU","preferredStand":"WEST","reservationTime":"2024-04-11 08:01:00.000"},
+  {"firstName":"Hank","lastName":"Hill","email":"hank@dummy.edu","phone":"555-0102-0003","firstOccupation":"OTH","preferredStand":"WEST","reservationTime":"2024-04-11 08:20:00.000"},
+  {"firstName":"Ivy","lastName":"Irwin","email":"ivy@dummy.edu","phone":"555-0102-0004","firstOccupation":"MLT","preferredStand":"WEST","reservationTime":"2024-04-11 08:02:30.000"},
+
+  {"firstName":"Jack","lastName":"Jones","email":"jack@dummy.edu","phone":"555-0103-0001","firstOccupation":"STU","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.001"},
+  {"firstName":"Kate","lastName":"King","email":"kate@dummy.edu","phone":"555-0103-0002","firstOccupation":"EDU","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.002"},
+  {"firstName":"Leo","lastName":"Lopez","email":"leo@dummy.edu","phone":"555-0103-0003","firstOccupation":"MLT","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.003"},
+  {"firstName":"Mia","lastName":"Moore","email":"mia@dummy.edu","phone":"555-0103-0004","firstOccupation":"OTH","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.004"},
+  {"firstName":"Noah","lastName":"Nash","email":"noah@dummy.edu","phone":"555-0103-0005","firstOccupation":"STU","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.005"},
+  {"firstName":"Olive","lastName":"Owens","email":"olive@dummy.edu","phone":"555-0103-0006","firstOccupation":"EDU","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.006"},
+  {"firstName":"Paul","lastName":"Perry","email":"paul@dummy.edu","phone":"555-0103-0007","firstOccupation":"OTH","preferredStand":"SOUTH","reservationTime":"2024-04-12 09:00:00.007"},
+
+  {"firstName":"Quinn","lastName":"Quick","email":"quinn@dummy.edu","phone":"555-0104-0001","firstOccupation":"MLT","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.001"},
+  {"firstName":"Rosa","lastName":"Reed","email":"rosa@dummy.edu","phone":"555-0104-0002","firstOccupation":"MLT","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.002"},
+  {"firstName":"Sam","lastName":"Scott","email":"sam@dummy.edu","phone":"555-0104-0003","firstOccupation":"MLT","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.003"},
+  {"firstName":"Tina","lastName":"Troy","email":"tina@dummy.edu","phone":"555-0104-0004","firstOccupation":"STU","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.004"},
+  {"firstName":"Uma","lastName":"Underwood","email":"uma@dummy.edu","phone":"555-0104-0005","firstOccupation":"EDU","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.005"},
+  {"firstName":"Vic","lastName":"Vance","email":"vic@dummy.edu","phone":"555-0104-0006","firstOccupation":"OTH","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.006"},
+  {"firstName":"Wendy","lastName":"West","email":"wendy@dummy.edu","phone":"555-0104-0007","firstOccupation":"STU","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.007"},
+  {"firstName":"Xavier","lastName":"Xu","email":"xavier@dummy.edu","phone":"555-0104-0008","firstOccupation":"OTH","preferredStand":"NORTH","reservationTime":"2024-04-13 10:00:00.008"}
+]

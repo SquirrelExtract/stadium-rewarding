@@ -1,0 +1,96 @@
+name: ci-cd
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write   # lets the deploy jobs sign in to AWS with a temporary role
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  # Stages 2-5: build, test, security check, package. Runs on every push and pull request.
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+
+      - name: Build and run unit tests
+        run: mvn -B verify
+
+      - name: Publish test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: target/surefire-reports/
+
+      - name: Check dependencies for known vulnerabilities
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+
+      - name: Save the JAR for the deploy jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-jar
+          path: target/app.jar
+
+  # Stages 6-7: deploy to staging and smoke test. Main branch only.
+  deploy-staging:
+    needs: build-test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-jar
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy to staging
+        run: ./deploy.sh staging
+        env:
+          DEPLOY_BUCKET: ${{ vars.DEPLOY_BUCKET }}
+
+      - name: Smoke test
+        run: curl --fail --silent --show-error --retry 5 --retry-delay 10 "${{ vars.STAGING_URL }}/actuator/health"
+
+  # Stages 8-9: production. The "production" environment is set to require approval in GitHub settings.
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-jar
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy to production
+        run: ./deploy.sh production
+        env:
+          DEPLOY_BUCKET: ${{ vars.DEPLOY_BUCKET }}
